@@ -60,7 +60,7 @@ Node 20.19+ or 22.12+.
 ```sh
 npm ci
 npm run dev          # http://127.0.0.1:3017
-npm run build        # static site in dist/ (use -- --outDir .next-dist before publishing)
+npm run build        # static site in dist/ (use -- --outDir .next-dist before publishing, see AGENTS.md)
 node scripts/shoot.mjs --at cell --offset -0.5 --lang fr   # screenshots of any level or transition
 ```
 

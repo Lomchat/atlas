@@ -41,6 +41,12 @@ Sizes are real (SI, metres) and must stay consistent: each level is smaller than
 
 ## Workspace and publication
 
-The live static site is https://atlas.chalco.website, served from `dist/`. Build into `.next-dist` and keep the live `dist` untouched until verification finishes. Do not edit source or rebuild while browser suites run.
+The live static site is https://atlas.chalco.website: Caddy serves `dist/` directly, behind Cloudflare. **Whatever is in `dist/` is online at once**, and a plain `npm run build` writes there. A push publishes nothing. Build into `.next-dist` and keep the live `dist` untouched until verification finishes, then swap (no restart, no cache purge: `index.html` is `no-cache`, assets are hashed):
+
+```bash
+rm -rf releases/dist-prev && mv dist releases/dist-prev && mv .next-dist dist   # rollback: the reverse
+```
+
+ Do not edit source or rebuild while browser suites run.
 
 The public repository is https://github.com/Lomchat/atlas. `deploy/` is local server configuration and must stay ignored and out of Git history. Do not commit credentials, private backups, generated releases or test artefacts. Keep third-party licences (`public/licenses/`) in step with what is actually bundled.
